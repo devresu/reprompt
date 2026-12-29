@@ -1,0 +1,15 @@
+{
+  "name": "reprompt",
+  "owner": {
+    "name": "devresu",
+    "url": "https://github.com/devresu"
+  },
+  "plugins": [
+    {
+      "name": "reprompt",
+      "source": "./",
+      "description": "Refocus, deepen, organize, and compact prompts plus audit AI usage overhead across Claude Code, Claude, and Antigravity.",
+      "version": "1.0.0"
+    }
+  ]
+}

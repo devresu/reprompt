@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Reprompt</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="head">
+      <div class="brand">
+        <img src="icons/icon-32.png" width="20" height="20" alt="" />
+        <span>reprompt</span>
+      </div>
+      <span id="statusPill" class="pill">Local · 0 tok</span>
+    </header>
+
+    <div class="modes" id="modeRow">
+      <button type="button" class="chip active" data-mode="full">Full</button>
+      <button type="button" class="chip" data-mode="refocus">Refocus</button>
+      <button type="button" class="chip" data-mode="deepen">Deepen</button>
+      <button type="button" class="chip" data-mode="organize">Organize</button>
+      <button type="button" class="chip" data-mode="compact">Compact</button>
+    </div>
+
+    <textarea id="input" rows="4" placeholder="Paste any prompt to refocus, deepen, organize, or compact…"></textarea>
+    <div class="bar">
+      <span id="stats" class="muted">0 est. tokens</span>
+      <button type="button" id="runBtn" class="primary">Reprompt</button>
+    </div>
+
+    <div id="error" class="err" hidden></div>
+    <div id="outWrap" hidden>
+      <div class="bar">
+        <span id="delta" class="pill strong"></span>
+        <button type="button" id="copyBtn" class="secondary">Copy</button>
+      </div>
+      <pre id="output"></pre>
+    </div>
+
+    <details class="settings">
+      <summary>Settings &amp; Optional BYOK API</summary>
+      <label class="field">
+        <span>Engine</span>
+        <select id="engineSel">
+          <option value="local">Local Instant (0 tokens)</option>
+          <option value="api">BYOK API</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>Provider</span>
+        <select id="providerSel">
+          <option value="anthropic">Anthropic (Haiku)</option>
+          <option value="gemini">Google Gemini (Flash)</option>
+          <option value="openai-compatible">OpenAI-compatible</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>API Key (stored locally in browser)</span>
+        <input id="apiKeyInput" type="password" placeholder="Optional — leave blank for local" autocomplete="off" />
+      </label>
+      <label class="field">
+        <span>Model override (optional)</span>
+        <input id="modelInput" type="text" placeholder="e.g. claude-haiku-4-5-20251001" />
+      </label>
+      <label class="field" id="baseUrlRow" hidden>
+        <span>Base URL</span>
+        <input id="baseUrlInput" type="url" placeholder="https://api.openai.com/v1" />
+      </label>
+      <div class="bar">
+        <span id="saveMsg" class="muted"></span>
+        <button type="button" id="saveBtn" class="secondary">Save</button>
+      </div>
+    </details>
+
+    <script src="dist/popup.js"></script>
+  </body>
+</html>

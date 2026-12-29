@@ -1,0 +1,11 @@
+{
+  "reprompt-prefix": {
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "node dist/hook-agy.mjs",
+        "timeout": 5
+      }
+    ]
+  }
+}

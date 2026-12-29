@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reprompt</title>
+    <style>/*__INLINE_CSS__*/</style>
+  </head>
+  <body>
+    <div id="root" class="widget">
+      <header class="head">
+        <div class="brand">
+          <span class="logo" aria-hidden="true">
+            <svg viewBox="0 0 128 128" width="18" height="18" fill="none">
+              <rect x="10" y="10" width="108" height="108" rx="28" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-opacity="0.3" stroke-width="5"/>
+              <path d="M40.5 57C43.2 44.6 54.3 35.5 67.5 35.5C78.4 35.5 87.8 41.6 92.5 50.6" stroke="currentColor" stroke-width="8" stroke-linecap="round"/>
+              <path d="M95.5 37.5L93.4 51.8L79.3 49.0" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M87.5 71C84.8 83.4 73.7 92.5 60.5 92.5C49.6 92.5 40.2 86.4 35.5 77.4" stroke="currentColor" stroke-width="8" stroke-linecap="round"/>
+              <path d="M32.5 90.5L34.6 76.2L48.7 79.0" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M64 49L68.4 59.6L79 64L68.4 68.4L64 79L59.6 68.4L49 64L59.6 59.6L64 49Z" fill="currentColor"/>
+            </svg>
+          </span>
+          <span class="title">reprompt</span>
+        </div>
+        <span id="engineBadge" class="pill">Local · 0 tok</span>
+      </header>
+
+      <div class="modes" id="modeBar" role="group" aria-label="Mode">
+        <button type="button" class="mode active" data-mode="full">Full</button>
+        <button type="button" class="mode" data-mode="compact">Save Usage</button>
+        <button type="button" class="mode" data-mode="refocus">Refocus</button>
+        <button type="button" class="mode" data-mode="deepen">Deepen</button>
+        <button type="button" class="mode" data-mode="organize">Organize</button>
+      </div>
+
+      <div class="box">
+        <textarea id="promptInput" rows="4" placeholder="Paste your draft prompt or noisy error log…"></textarea>
+        <div class="bar">
+          <span id="inputMeta" class="meta">0 est. tok</span>
+          <div class="actions">
+            <button type="button" id="undoBtn" class="ghost" hidden>Undo</button>
+            <button type="button" id="runBtn" class="primary" title="Reprompt (Ctrl+Enter)">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>
+                <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/>
+              </svg>
+              <span id="runLabel">Reprompt</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="errorBox" class="error" hidden role="alert"></div>
+
+      <div id="outCard" class="box out-box" hidden>
+        <div class="out-head">
+          <div class="chips">
+            <span id="qlockChip" class="pill strong">Q-Lock 100%</span>
+            <span id="deltaChip" class="pill">0 est. tok</span>
+          </div>
+          <span id="turnsNote" class="meta"></span>
+        </div>
+        <pre id="outText"></pre>
+        <div id="whyLine" class="meta why"></div>
+        <div class="bar">
+          <button type="button" id="copyBtn" class="secondary">Copy</button>
+          <div class="actions">
+            <button type="button" id="attachBtn" class="secondary" hidden>Attach pill</button>
+            <button type="button" id="sendBtn" class="primary" hidden>Send</button>
+          </div>
+        </div>
+      </div>
+
+      <details id="optDrawer" class="drawer">
+        <summary>Save Usage · Audit &amp; Rules Compressor</summary>
+        <div class="drawer-body">
+          <div class="row">
+            <input id="wsInput" type="text" placeholder="Workspace path (optional)" />
+            <button type="button" id="auditBtn" class="secondary">Audit</button>
+          </div>
+          <div id="auditOut" class="audit-out" hidden></div>
+
+          <textarea id="compInput" rows="3" placeholder="Paste CLAUDE.md, AGENTS.md, or notes to compress losslessly…"></textarea>
+          <div class="bar">
+            <span id="compMeta" class="meta">0 est. tok</span>
+            <button type="button" id="compBtn" class="secondary">Compress</button>
+          </div>
+          <div id="compOutWrap" hidden>
+            <div class="out-head">
+              <span id="compBadge" class="pill strong"></span>
+              <button type="button" id="copyCompBtn" class="ghost">Copy</button>
+            </div>
+            <pre id="compOut"></pre>
+          </div>
+        </div>
+      </details>
+
+      <div id="toast" class="toast" hidden role="status"></div>
+    </div>
+    <script>/*__INLINE_JS__*/</script>
+  </body>
+</html>

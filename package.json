@@ -1,0 +1,36 @@
+{
+  "name": "reprompt",
+  "version": "1.0.0",
+  "description": "One-click prompt refocuser, deepener, organizer, and AI usage optimizer for Google Antigravity, Claude Code, and Claude.",
+  "type": "module",
+  "license": "MIT",
+  "author": "devresu",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/devresu/reprompt.git"
+  },
+  "bin": {
+    "reprompt": "./dist/cli.mjs",
+    "reprompt-mcp": "./dist/server.mjs"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "icons": "python scripts/generate_icons.py",
+    "typecheck": "tsc --noEmit",
+    "test": "node scripts/run-tests.mjs",
+    "check": "npm run typecheck && npm run build && npm test"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/ext-apps": "^1.7.5",
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

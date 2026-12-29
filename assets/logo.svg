@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
+  <!-- Minimalist monochrome badge with ~10% outer margin -->
+  <rect x="13" y="13" width="102" height="102" rx="26" fill="#0F0F10" stroke="#F4F4F5" stroke-opacity="0.28" stroke-width="3"/>
+  <!-- Upper-right refocus arc + arrowhead -->
+  <path d="M40.5 57C43.2 44.6 54.3 35.5 67.5 35.5C78.4 35.5 87.8 41.6 92.5 50.6" stroke="#FAFAFA" stroke-width="7.5" stroke-linecap="round"/>
+  <path d="M95.5 37.5L93.4 51.8L79.3 49.0" stroke="#FAFAFA" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Lower-left regenerate arc + arrowhead -->
+  <path d="M87.5 71C84.8 83.4 73.7 92.5 60.5 92.5C49.6 92.5 40.2 86.4 35.5 77.4" stroke="#FAFAFA" stroke-width="7.5" stroke-linecap="round"/>
+  <path d="M32.5 90.5L34.6 76.2L48.7 79.0" stroke="#FAFAFA" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Center precision focus diamond (prompt intent lock) -->
+  <path d="M64 49L68.4 59.6L79 64L68.4 68.4L64 79L59.6 68.4L49 64L59.6 59.6L64 49Z" fill="#FAFAFA"/>
+</svg>
