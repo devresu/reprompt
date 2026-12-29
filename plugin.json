@@ -1,8 +1,8 @@
 {
   "name": "reprompt",
   "displayName": "Reprompt",
-  "version": "1.0.0",
-  "description": "One-click prompt refocuser, deepener, organizer, and AI usage optimizer for Google Antigravity, Claude Code, and Claude.",
+  "version": "2.0.0",
+  "description": "Adds /reprompt to refocus, deepen, and organize your prompt—then lets you pick Original or New before running—plus /reprompt-optimize to cut AI token and usage waste.",
   "logo": "assets/logo.svg",
   "author": {
     "name": "devresu",
@@ -11,8 +11,8 @@
   "homepage": "https://github.com/devresu/reprompt",
   "repository": "https://github.com/devresu/reprompt",
   "suggestedPrompts": [
-    "Open Reprompt to refocus and organize my next prompt",
-    "Audit this workspace for token waste and context bloat",
-    "Compact this draft prompt to save usage without losing details"
+    "/reprompt fix the login bug and make the error messages clearer without changing the API",
+    "/reprompt --deep design a caching layer for our database queries",
+    "/reprompt-optimize audit this workspace to save AI usage and tokens"
   ]
 }

@@ -4,12 +4,18 @@
     "name": "devresu",
     "url": "https://github.com/devresu"
   },
+  "description": "Lightweight command-only prompt refocuser and AI usage optimizer for Claude Code, Claude, and Google Antigravity.",
   "plugins": [
     {
       "name": "reprompt",
       "source": "./",
-      "description": "Refocus, deepen, organize, and compact prompts plus audit AI usage overhead across Claude Code, Claude, and Antigravity.",
-      "version": "1.0.0"
+      "description": "Adds /reprompt to refocus, deepen, and organize your prompt (Original vs. New choice before running) plus /reprompt-optimize to save AI usage.",
+      "version": "2.0.0",
+      "category": "productivity",
+      "author": {
+        "name": "devresu",
+        "url": "https://github.com/devresu"
+      }
     }
   ]
 }

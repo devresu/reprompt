@@ -1,7 +1,7 @@
 {
   "name": "reprompt",
-  "version": "1.0.0",
-  "description": "Refocus, deepen, organize, and compact prompts plus audit AI usage overhead across Claude Code, Claude, and Antigravity.",
+  "version": "2.0.0",
+  "description": "Adds /reprompt to refocus, deepen, and organize your prompt—then asks whether to run the Original or New prompt—plus /reprompt-optimize to cut AI usage and token waste.",
   "author": {
     "name": "devresu",
     "url": "https://github.com/devresu"
@@ -9,5 +9,12 @@
   "homepage": "https://github.com/devresu/reprompt",
   "repository": "https://github.com/devresu/reprompt",
   "license": "MIT",
-  "keywords": ["prompt", "optimizer", "tokens", "usage", "mcp"]
+  "keywords": [
+    "reprompt",
+    "prompt-engineering",
+    "prompt-optimizer",
+    "token-saver",
+    "usage-optimizer",
+    "slash-command"
+  ]
 }

@@ -1,67 +1,62 @@
-﻿param(
-  [switch]$ClaudeDesktop,
-  [string]$AntigravityPluginsDir = (Join-Path $env:USERPROFILE ".gemini\config\plugins")
+﻿<#
+.SYNOPSIS
+    Installs the Reprompt plugin for Google Antigravity and/or Claude Code.
+.PARAMETER Target
+    One of: antigravity, claude-code, all (default: antigravity).
+#>
+param(
+    [ValidateSet("antigravity", "claude-code", "all")]
+    [string]$Target = "antigravity"
 )
 
 $ErrorActionPreference = "Stop"
 $RepoRoot = Split-Path -Parent $MyInvocation.MyCommand.Path
 
-if (-not (Get-Command node -ErrorAction SilentlyContinue)) {
-  throw "Node.js 20+ is required on PATH."
-}
-
-if (-not (Test-Path (Join-Path $RepoRoot "dist\server.mjs"))) {
-  Push-Location $RepoRoot
-  try {
-    npm install --no-audit --no-fund
-    npm run build
-  } finally {
-    Pop-Location
-  }
-}
-
-$Dest = Join-Path $AntigravityPluginsDir "reprompt"
-New-Item -ItemType Directory -Force -Path $Dest | Out-Null
-
-foreach ($Item in @("plugin.json", "mcp_config.json", "hooks.json", "assets", "dist", "skills", "README.md")) {
-  $Src = Join-Path $RepoRoot $Item
-  if (Test-Path $Src) {
-    $Target = Join-Path $Dest $Item
-    if (Test-Path $Target) { Remove-Item -Recurse -Force $Target }
-    Copy-Item -Recurse -Force $Src $Target
-  }
-}
-Write-Host "[ok] Installed Antigravity plugin -> $Dest" -ForegroundColor Green
-
-if ($ClaudeDesktop) {
-  $ClaudeDir = Join-Path $env:APPDATA "Claude"
-  $CfgPath = Join-Path $ClaudeDir "claude_desktop_config.json"
-  New-Item -ItemType Directory -Force -Path $ClaudeDir | Out-Null
-
-  $Cfg = @{ mcpServers = @{} }
-  if (Test-Path $CfgPath) {
-    Copy-Item -Force $CfgPath "$CfgPath.bak"
-    $Raw = Get-Content -Raw -Path $CfgPath | ConvertFrom-Json
-    if ($Raw) {
-      $Cfg = @{}
-      foreach ($p in $Raw.PSObject.Properties) { $Cfg[$p.Name] = $p.Value }
+function Copy-CleanDir([string]$Source, [string]$Dest) {
+    if (Test-Path $Dest) {
+        Remove-Item -Recurse -Force $Dest
     }
-    if (-not $Cfg.ContainsKey("mcpServers") -or -not $Cfg["mcpServers"]) {
-      $Cfg["mcpServers"] = @{}
-    }
-  }
-
-  $ServerJs = Join-Path $Dest "dist\server.mjs"
-  if ($Cfg["mcpServers"] -is [System.Collections.IDictionary]) {
-    $Cfg["mcpServers"]["reprompt"] = @{ command = "node"; args = @($ServerJs) }
-  } else {
-    $Cfg["mcpServers"] | Add-Member -NotePropertyName "reprompt" -NotePropertyValue @{ command = "node"; args = @($ServerJs) } -Force
-  }
-  $Cfg | ConvertTo-Json -Depth 10 | Set-Content -Encoding UTF8 -Path $CfgPath
-  Write-Host "[ok] Added Reprompt MCP to Claude Desktop ($CfgPath, backup at .bak)" -ForegroundColor Green
+    New-Item -ItemType Directory -Force -Path $Dest | Out-Null
+    Copy-Item -Recurse -Force (Join-Path $Source "*") $Dest
 }
 
-Write-Host ""
-Write-Host "Claude Code    : /plugin marketplace add devresu/reprompt  then  /plugin install reprompt@reprompt"
-Write-Host "Claude Desktop : re-run with -ClaudeDesktop to add Reprompt MCP"
-Write-Host "Antigravity    : Open Reprompt from left sidebar or side-pane '+' menu"
+function Install-Antigravity {
+    $Dest = Join-Path $env:USERPROFILE ".gemini\config\plugins\reprompt"
+    if (Test-Path $Dest) {
+        Remove-Item -Recurse -Force $Dest
+    }
+    New-Item -ItemType Directory -Force -Path $Dest | Out-Null
+
+    Copy-Item -Force (Join-Path $RepoRoot "plugin.json") $Dest
+    Copy-Item -Force (Join-Path $RepoRoot "README.md") $Dest
+    Copy-Item -Force (Join-Path $RepoRoot "LICENSE") $Dest
+    Copy-CleanDir (Join-Path $RepoRoot "assets") (Join-Path $Dest "assets")
+    Copy-CleanDir (Join-Path $RepoRoot "skills") (Join-Path $Dest "skills")
+    New-Item -ItemType Directory -Force -Path (Join-Path $Dest "scripts") | Out-Null
+    Copy-Item -Force (Join-Path $RepoRoot "scripts\audit_usage.py") (Join-Path $Dest "scripts\audit_usage.py")
+
+    Write-Host "[OK] Installed Reprompt plugin for Google Antigravity -> $Dest" -ForegroundColor Green
+    Write-Host "     Use /reprompt or /reprompt-optimize in Antigravity."
+}
+
+function Install-ClaudeCode {
+    $SkillsDest = Join-Path $env:USERPROFILE ".claude\skills"
+    New-Item -ItemType Directory -Force -Path $SkillsDest | Out-Null
+
+    Copy-CleanDir (Join-Path $RepoRoot "skills\reprompt") (Join-Path $SkillsDest "reprompt")
+    Copy-CleanDir (Join-Path $RepoRoot "skills\reprompt-optimize") (Join-Path $SkillsDest "reprompt-optimize")
+    New-Item -ItemType Directory -Force -Path (Join-Path $SkillsDest "reprompt-optimize\scripts") | Out-Null
+    Copy-Item -Force (Join-Path $RepoRoot "scripts\audit_usage.py") (Join-Path $SkillsDest "reprompt-optimize\scripts\audit_usage.py")
+
+    Write-Host "[OK] Installed Reprompt skills for Claude Code -> $SkillsDest" -ForegroundColor Green
+    Write-Host "     Tip: You can also install directly via Claude Code's plugin manager:"
+    Write-Host "       /plugin marketplace add devresu/reprompt"
+    Write-Host "       /plugin install reprompt@reprompt"
+}
+
+if ($Target -eq "antigravity" -or $Target -eq "all") {
+    Install-Antigravity
+}
+if ($Target -eq "claude-code" -or $Target -eq "all") {
+    Install-ClaudeCode
+}

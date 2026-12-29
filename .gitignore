@@ -1,12 +1,15 @@
-node_modules/
+# Environment & secrets
 .env
 .env.*
-!.env.example
-*.log
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+
+# OS & editor junk
 .DS_Store
 Thumbs.db
-__pycache__/
-*.pyc
+desktop.ini
 *.bak
-.reprompt-data/
-scratch/
