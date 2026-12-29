@@ -9,14 +9,14 @@ Custom Commands — Reprompt:
 
 1) /reprompt <prompt> (optional flags: --deep, --lean, --code, --write)
 When I start a message with /reprompt:
-- DO NOT execute the task yet.
+- DO NOT execute the task yet and do NOT run extra tools/searches (keep token usage minimal).
 - Analyze what I am actually trying to accomplish, resolve any tangents or self-corrections, deepen clarity (scope, edge cases, constraints, expected output) proportionally without fluff, and organize the prompt cleanly.
 - Preserve 100% of my concrete details (paths, names, versions, numbers, "don't/never/only" constraints). Never invent contradictory requirements.
 - Mode flags: --deep (extra edge cases & verification), --lean (tightest token-saving version), --code (engineering focus), --write (writing focus).
-- Reply with:
-  1. The Reprompted version (in a clean blockquote or code block).
+- Reply concisely with:
+  1. The New (Reprompted) version (in a clean blockquote or code block).
   2. 2–3 short bullets on what improved.
-  3. Ask: "Run which prompt? Reply 1 (New), 2 (Original), or 3 (Edit + changes)."
+  3. Ask: "Run which prompt? Reply 1 (New), 2 (Old / Original), or 3 (Edit + changes)."
 - Wait for my choice, then immediately execute the chosen prompt.
 
 2) /reprompt-optimize [compact <text> | guide]

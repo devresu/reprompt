@@ -28,12 +28,14 @@ function Install-Antigravity {
     New-Item -ItemType Directory -Force -Path $Dest | Out-Null
 
     Copy-Item -Force (Join-Path $RepoRoot "plugin.json") $Dest
+    Copy-Item -Force (Join-Path $RepoRoot "hooks.json") $Dest
     Copy-Item -Force (Join-Path $RepoRoot "README.md") $Dest
     Copy-Item -Force (Join-Path $RepoRoot "LICENSE") $Dest
     Copy-CleanDir (Join-Path $RepoRoot "assets") (Join-Path $Dest "assets")
     Copy-CleanDir (Join-Path $RepoRoot "skills") (Join-Path $Dest "skills")
     New-Item -ItemType Directory -Force -Path (Join-Path $Dest "scripts") | Out-Null
     Copy-Item -Force (Join-Path $RepoRoot "scripts\audit_usage.py") (Join-Path $Dest "scripts\audit_usage.py")
+    Copy-Item -Force (Join-Path $RepoRoot "scripts\reprompt_hook.py") (Join-Path $Dest "scripts\reprompt_hook.py")
 
     Write-Host "[OK] Installed Reprompt plugin for Google Antigravity -> $Dest" -ForegroundColor Green
     Write-Host "     Use /reprompt or /reprompt-optimize in Antigravity."

@@ -1,7 +1,7 @@
 {
   "name": "reprompt",
   "displayName": "Reprompt",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Adds /reprompt to refocus, deepen, and organize your prompt—then lets you pick Original or New before running—plus /reprompt-optimize to cut AI token and usage waste.",
   "logo": "assets/logo.svg",
   "author": {

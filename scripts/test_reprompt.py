@@ -20,6 +20,7 @@ sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
 import audit_usage  # noqa: E402
 import package_claude_skills  # noqa: E402
+import reprompt_hook  # noqa: E402
 
 ANTIGRAVITY_ALLOWED_PLUGIN_FIELDS = {
     "name",
@@ -82,11 +83,66 @@ class RepromptPluginTests(unittest.TestCase):
                 f"Skill '{skill_name}' description should stay lean (< 90 est. tokens)",
             )
 
-        # Ensure /reprompt enforces the Original vs. New choice gate
+        # Ensure /reprompt enforces low-usage zero-tool rewrite & Old/Original vs. New gate
         reprompt_body = (REPO_ROOT / "skills" / "reprompt" / "SKILL.md").read_text(encoding="utf-8")
-        self.assertIn("Do NOT execute the task yet", reprompt_body)
+        self.assertIn("DO NOT execute the task yet", reprompt_body)
+        self.assertIn("Zero extra tool calls", reprompt_body)
         self.assertIn("Original", reprompt_body)
         self.assertIn("New", reprompt_body)
+
+    def test_pre_prompt_guard_hooks(self) -> None:
+        agy_hooks = json.loads((REPO_ROOT / "hooks.json").read_text(encoding="utf-8"))
+        self.assertIn("reprompt-low-usage-gate", agy_hooks)
+        self.assertIn("PreInvocation", agy_hooks["reprompt-low-usage-gate"])
+
+        cc_hooks = json.loads((REPO_ROOT / "hooks" / "hooks.json").read_text(encoding="utf-8"))
+        self.assertIn("UserPromptSubmit", cc_hooks["hooks"])
+
+        # Normal prompts -> empty dict (0 tokens)
+        self.assertEqual(
+            reprompt_hook.handle_payload({"invocationNum": 0, "lastUserInput": "fix login bug"}, "antigravity"),
+            {},
+        )
+        self.assertEqual(
+            reprompt_hook.handle_payload({"prompt": "fix login bug"}, "claude-code"),
+            {},
+        )
+        # Debounced on invocationNum > 0
+        self.assertEqual(
+            reprompt_hook.handle_payload({"invocationNum": 1, "lastUserInput": "/reprompt fix bug"}, "antigravity"),
+            {},
+        )
+        # /reprompt-optimize and /reprompt optimize must pass through untouched
+        self.assertEqual(
+            reprompt_hook.handle_payload({"invocationNum": 0, "lastUserInput": "/reprompt-optimize"}, "antigravity"),
+            {},
+        )
+        self.assertEqual(
+            reprompt_hook.handle_payload({"invocationNum": 0, "lastUserInput": "/reprompt optimize audit"}, "antigravity"),
+            {},
+        )
+        # /reprompt triggers strict Antigravity PreInvocation schema
+        agy_out = reprompt_hook.handle_payload(
+            {"invocationNum": 0, "lastUserInput": "/reprompt fix my auth bug"}, "antigravity"
+        )
+        self.assertEqual(set(agy_out.keys()), {"injectSteps"})
+        self.assertIn("ask_question", agy_out["injectSteps"][0]["systemMessage"]["systemMessage"])
+
+        # /reprompt triggers strict Claude Code UserPromptSubmit schema
+        cc_out = reprompt_hook.handle_payload({"prompt": "/reprompt fix my auth bug"}, "claude-code")
+        self.assertEqual(cc_out["hookSpecificOutput"]["hookEventName"], "UserPromptSubmit")
+        self.assertIn("Original", cc_out["hookSpecificOutput"]["additionalContext"])
+
+        # End-to-end CLI stdin/stdout check
+        proc = subprocess.run(
+            [sys.executable, str(REPO_ROOT / "scripts" / "reprompt_hook.py"), "--platform", "antigravity"],
+            input=json.dumps({"invocationNum": 0, "lastUserInput": "/reprompt make this better"}),
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        parsed = json.loads(proc.stdout)
+        self.assertIn("injectSteps", parsed)
 
     def test_no_always_on_rules_or_mcp_bloat(self) -> None:
         self.assertFalse((REPO_ROOT / "mcp_config.json").exists(), "Command-only plugin should not ship MCP server")

@@ -16,7 +16,8 @@
 Reprompt is **not an app and has no UI bloat** — just two lightweight slash commands (with a crisp mini icon for plugin/command menus) and **zero always-on context overhead**:
 
 1. **`/reprompt <your rough prompt>`** — Analyzes what you're *actually* trying to accomplish, resolves tangents and self-corrections, deepens clarity (scope, constraints, edge cases, expected output), and organizes your prompt cleanly — while preserving 100% of your file paths, error messages, version numbers, and `"don't / never / only"` rules.
-   - **Never runs the task prematurely.** Once done, it asks whether you want to run the **New** prompt, your **Original** prompt, or **Edit** it first.
+   - **Ultra-low AI usage:** Runs in **one lightweight single-pass reply with zero file/search/shell tool calls**, guarded by a zero-bloat pre-prompt hook (0 tokens on normal prompts) in Google Antigravity and Claude Code.
+   - **Never runs the task prematurely:** Always asks whether to run the **New** prompt, your **Old (Original)** prompt, or **Edit** it first.
 2. **`/reprompt-optimize`** — Cuts real AI token and rate-limit burn by:
    - **Auditing your workspace** (`scripts/audit_usage.py`, read-only, zero dependencies) for bloated `CLAUDE.md` / `AGENTS.md` / `GEMINI.md` files, verbose skill descriptions, missing `.claudeignore`, and heavy MCP server counts — with an Efficiency Grade (`A`–`F`) and exact per-turn token estimates.
    - **Losslessly compressing** long drafts or noisy stack traces/logs (deduplicating repeated lines and vendor frames while keeping every error, path, and constraint intact).

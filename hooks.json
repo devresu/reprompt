@@ -1,0 +1,11 @@
+{
+  "reprompt-low-usage-gate": {
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "python scripts/reprompt_hook.py --platform antigravity",
+        "timeout": 5
+      }
+    ]
+  }
+}

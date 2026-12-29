@@ -8,10 +8,15 @@ install_antigravity() {
   local dest="${HOME}/.gemini/config/plugins/reprompt"
   rm -rf "$dest"
   mkdir -p "$dest/scripts"
-  cp "$REPO_ROOT/plugin.json" "$REPO_ROOT/README.md" "$REPO_ROOT/LICENSE" "$dest/"
+  cp "$REPO_ROOT/plugin.json" "$REPO_ROOT/hooks.json" "$REPO_ROOT/README.md" "$REPO_ROOT/LICENSE" "$dest/"
   cp -R "$REPO_ROOT/assets" "$dest/assets"
   cp -R "$REPO_ROOT/skills" "$dest/skills"
   cp "$REPO_ROOT/scripts/audit_usage.py" "$dest/scripts/audit_usage.py"
+  cp "$REPO_ROOT/scripts/reprompt_hook.py" "$dest/scripts/reprompt_hook.py"
+  if ! command -v python >/dev/null 2>&1 && command -v python3 >/dev/null 2>&1; then
+    sed 's/"python scripts\/reprompt_hook.py/"python3 scripts\/reprompt_hook.py/g' "$dest/hooks.json" > "$dest/hooks.json.tmp"
+    mv "$dest/hooks.json.tmp" "$dest/hooks.json"
+  fi
   echo "[OK] Installed Reprompt plugin for Google Antigravity -> $dest"
   echo "     Use /reprompt or /reprompt-optimize in Antigravity."
 }

@@ -1,6 +1,6 @@
 {
   "name": "reprompt",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Adds /reprompt to refocus, deepen, and organize your prompt—then asks whether to run the Original or New prompt—plus /reprompt-optimize to cut AI usage and token waste.",
   "author": {
     "name": "devresu",
