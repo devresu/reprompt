@@ -45,7 +45,7 @@ fi
 
 cat <<EOF
 
-Claude Code        : /plugin marketplace add devresu/reprompt  then  /plugin install reprompt@reprompt
-claude.ai (Chrome) : Load unpacked -> ${REPO_ROOT}/browser-extension
-Antigravity        : Open Reprompt from left sidebar or side-pane '+' menu
+Claude Code    : /plugin marketplace add devresu/reprompt  then  /plugin install reprompt@reprompt
+Claude Desktop : re-run with --claude-desktop to add Reprompt MCP
+Antigravity    : Open Reprompt from left sidebar or side-pane '+' menu
 EOF

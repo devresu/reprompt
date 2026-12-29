@@ -62,7 +62,7 @@ export async function repromptWithApi(
   const raw = rawInput.trim();
   if (!raw) throw new Error('Prompt is empty. Enter or paste a prompt to regenerate.');
   if (!config.apiKey || !config.apiKey.trim()) {
-    throw new Error(`No API key configured for provider "${config.provider}". Set it in .env or extension settings, or use local mode.`);
+    throw new Error(`No API key configured for provider "${config.provider}". Set it in .env or environment variables, or use local mode.`);
   }
 
   const mode: RepromptMode = options.mode ?? 'full';

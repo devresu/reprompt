@@ -15,7 +15,6 @@
   },
   "scripts": {
     "build": "node scripts/build.mjs",
-    "icons": "python scripts/generate_icons.py",
     "typecheck": "tsc --noEmit",
     "test": "node scripts/run-tests.mjs",
     "check": "npm run typecheck && npm run build && npm test"

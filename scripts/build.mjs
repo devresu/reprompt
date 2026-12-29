@@ -7,13 +7,10 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, '..');
 const DIST = path.join(ROOT, 'dist');
-const EXT_DIST = path.join(ROOT, 'browser-extension', 'dist');
 
 fs.mkdirSync(DIST, { recursive: true });
-fs.mkdirSync(EXT_DIST, { recursive: true });
 
 // 1. MCP Server (single self-contained ESM bundle — zero node_modules needed at runtime!)
-// Note: createRequire banner lets any CJS dependency inside node_modules resolve built-ins cleanly under ESM.
 await esbuild.build({
   entryPoints: [path.join(ROOT, 'src', 'mcp-server.ts')],
   bundle: true,
@@ -59,7 +56,7 @@ await esbuild.build({
   logLevel: 'warning',
 });
 
-// 4. Interactive MCP App UI (single self-contained HTML file — CSP default-src 'none' safe!)
+// 4. Interactive MCP App Mini Widget (single self-contained HTML file — CSP default-src 'none' safe!)
 const appBundle = await esbuild.build({
   entryPoints: [path.join(ROOT, 'src', 'app', 'app.ts')],
   bundle: true,
@@ -78,38 +75,6 @@ const singleFileHtml = appHtmlTemplate
   .replace('/*__INLINE_JS__*/', () => appJs);
 fs.writeFileSync(path.join(DIST, 'app.html'), singleFileHtml, 'utf8');
 
-// 5. Chrome/Edge MV3 Browser Extension bundles (for claude.ai)
-await esbuild.build({
-  entryPoints: [path.join(ROOT, 'browser-extension', 'src', 'content.ts')],
-  bundle: true,
-  platform: 'browser',
-  format: 'iife',
-  target: 'es2022',
-  outfile: path.join(EXT_DIST, 'content.js'),
-  minify: true,
-  logLevel: 'warning',
-});
-await esbuild.build({
-  entryPoints: [path.join(ROOT, 'browser-extension', 'src', 'popup.ts')],
-  bundle: true,
-  platform: 'browser',
-  format: 'iife',
-  target: 'es2022',
-  outfile: path.join(EXT_DIST, 'popup.js'),
-  minify: true,
-  logLevel: 'warning',
-});
-await esbuild.build({
-  entryPoints: [path.join(ROOT, 'browser-extension', 'src', 'background.ts')],
-  bundle: true,
-  platform: 'browser',
-  format: 'esm',
-  target: 'es2022',
-  outfile: path.join(EXT_DIST, 'background.js'),
-  minify: true,
-  logLevel: 'warning',
-});
-
 console.log('Build complete:');
 for (const file of [
   path.join(DIST, 'server.mjs'),
@@ -117,9 +82,6 @@ for (const file of [
   path.join(DIST, 'hook-agy.mjs'),
   path.join(DIST, 'hook-claude.mjs'),
   path.join(DIST, 'app.html'),
-  path.join(EXT_DIST, 'content.js'),
-  path.join(EXT_DIST, 'popup.js'),
-  path.join(EXT_DIST, 'background.js'),
 ]) {
   const kb = (fs.statSync(file).size / 1024).toFixed(1);
   console.log(`  ${path.relative(ROOT, file)} (${kb} KB)`);

@@ -1427,7 +1427,7 @@ async function repromptWithApi(rawInput, config, options = {}) {
   const raw = rawInput.trim();
   if (!raw) throw new Error("Prompt is empty. Enter or paste a prompt to regenerate.");
   if (!config.apiKey || !config.apiKey.trim()) {
-    throw new Error(`No API key configured for provider "${config.provider}". Set it in .env or extension settings, or use local mode.`);
+    throw new Error(`No API key configured for provider "${config.provider}". Set it in .env or environment variables, or use local mode.`);
   }
   const mode = options.mode ?? "full";
   const depth = options.depth ?? "balanced";
@@ -1645,22 +1645,22 @@ var OPTIMIZER_GUIDES = [
     app: "claude",
     title: "Start new chats per topic & store reusable docs in Projects",
     impact: "high",
-    summary: "On claude.ai and Claude Desktop, every reply re-reads the entire visible thread. Long mixed-topic chats multiply usage rapidly.",
+    summary: "In Claude Desktop, every reply re-reads the visible thread. Long mixed-topic chats multiply usage rapidly.",
     steps: [
-      'Start a fresh chat once a thread grows long or switches topics \u2014 click "Summarize Thread" first if you need a handoff.',
+      "Start a fresh chat once a thread grows long or switches topics \u2014 summarize key facts/decisions first if you need a handoff.",
       "Put standing instructions and reference files in a Claude Project instead of re-pasting them every message.",
       "Use Sonnet/Haiku for quick drafts and reserve Opus + Extended Thinking for genuinely hard problems."
     ]
   },
   {
     app: "claude",
-    title: "Use the Reprompt mini icon inside the composer before sending",
+    title: "Run Reprompt MCP inside Claude Desktop before heavy prompts",
     impact: "medium",
-    summary: "One click sharpens vague prompts (fewer follow-up turns) or compacts verbose drafts (fewer input tokens).",
+    summary: "Compact verbose drafts or pasted error logs losslessly (Q-Lock keeps every path, constraint, and error root) and disable unused MCP connectors.",
     steps: [
-      "Click the Reprompt mini icon in the claude.ai input bar to transform drafts in place (Undo restores instantly).",
-      "Use Shift+Click or right-click on the icon to switch between Full, Refocus, Deepen, Organize, and Compact modes.",
-      "Toggle off unused connectors/tools in claude.ai when doing plain writing or Q&A."
+      'Invoke the Reprompt MCP tool (`reprompt` with `mode: "compact"` or `open_reprompt`) before large or noisy prompts.',
+      "Use `optimize` to compress recurring instructions and check configured MCP server count.",
+      "Toggle off unused connectors/tools in Claude Desktop when doing plain writing or Q&A."
     ]
   }
 ];

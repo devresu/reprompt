@@ -62,6 +62,6 @@ if ($ClaudeDesktop) {
 }
 
 Write-Host ""
-Write-Host "Claude Code        : /plugin marketplace add devresu/reprompt  then  /plugin install reprompt@reprompt"
-Write-Host "claude.ai (Chrome) : Load unpacked -> $(Join-Path $RepoRoot 'browser-extension')"
-Write-Host "Antigravity        : Open Reprompt from left sidebar or side-pane '+' menu"
+Write-Host "Claude Code    : /plugin marketplace add devresu/reprompt  then  /plugin install reprompt@reprompt"
+Write-Host "Claude Desktop : re-run with -ClaudeDesktop to add Reprompt MCP"
+Write-Host "Antigravity    : Open Reprompt from left sidebar or side-pane '+' menu"
